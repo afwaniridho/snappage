@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Privacy Policy — SnapPage</title>
+    <meta
+      name="description"
+      content="Privacy Policy for SnapPage, a 100% local full-page screenshot, blur redaction, and PNG/PDF browser extension with zero tracking or external servers."
+    />
+    <link rel="canonical" href="https://afwaniridho.github.io/snappage/privacy.html" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: oklch(0.975 0 0);
+        --surface: oklch(1 0 0);
+        --text: oklch(0.145 0 0);
+        --muted: oklch(0.45 0 0);
+        --border: oklch(0.89 0 0);
+        --accent: oklch(0.16 0 0);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: oklch(0.135 0 0);
+          --surface: oklch(0.175 0 0);
+          --text: oklch(0.965 0 0);
+          --muted: oklch(0.66 0 0);
+          --border: oklch(0.275 0 0);
+          --accent: oklch(0.955 0 0);
+        }
+      }
+      body {
+        margin: 0;
+        padding: 40px 20px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 36px 32px;
+        box-shadow: 0 8px 28px oklch(0 0 0 / 0.06);
+      }
+      .back {
+        display: inline-block;
+        margin-bottom: 18px;
+        font-size: 13px;
+        color: var(--muted);
+        text-decoration: none;
+      }
+      .back:hover {
+        color: var(--text);
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 28px;
+        letter-spacing: -0.02em;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 14px;
+        margin-bottom: 24px;
+      }
+      h2 {
+        margin: 26px 0 10px;
+        font-size: 18px;
+        letter-spacing: -0.01em;
+      }
+      ul {
+        padding-left: 20px;
+      }
+      li {
+        margin-bottom: 8px;
+      }
+      a {
+        color: var(--accent);
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.9em;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="./">&larr; Back to SnapPage</a>
+      <h1>Privacy Policy for SnapPage</h1>
+      <div class="meta">Last Updated: November 29, 2026</div>
+      <p>
+        SnapPage is built with a strict <strong>100% local-first</strong> privacy model. Every
+        full-page capture, annotation, blur redaction, and PNG/PDF export happens completely inside
+        your browser.
+      </p>
+
+      <h2>What Data Is Stored Locally</h2>
+      <ul>
+        <li>
+          <strong>Captured Screenshots:</strong> Stitched PNG image blobs, preview thumbnails, page
+          title, page URL, viewport dimensions, device pixel ratio, and timestamp (up to the most
+          recent 20 captures) stored inside local browser storage (<code>IndexedDB</code>).
+        </li>
+        <li>
+          <strong>Optional QA / Dev Context:</strong> When you enable <strong>Include Dev Context</strong>,
+          SnapPage captures recent <code>console.error</code> and uncaught error messages from the
+          active tab during capture and renders them into the footer of your local screenshot.
+        </li>
+        <li>
+          <strong>Preferences:</strong> Your toggle states (<strong>Include Dev Context</strong>,
+          <strong>Hide Sticky Headers</strong>) and theme preference stored via
+          <code>chrome.storage.local</code>.
+        </li>
+      </ul>
+
+      <h2>How Data Is Processed</h2>
+      <p>
+        SnapPage activates only when you click the toolbar icon, trigger a capture from the popup,
+        or press the capture shortcut (<code>Alt+Shift+P</code>). SnapPage does not use
+        <code>chrome.storage.sync</code>, so no screenshots, URLs, or settings are ever synced to
+        external cloud storage.
+      </p>
+
+      <h2>Third-Party Services &amp; Data Sharing</h2>
+      <ul>
+        <li>No analytics, telemetry, tracking cookies, or crash reporting.</li>
+        <li>No external API calls, remote code execution, or developer-operated servers.</li>
+        <li>No user data is sold, rented, or shared with third parties.</li>
+      </ul>
+
+      <h2>Your Controls</h2>
+      <p>
+        You can delete individual captures inside the Editor&rsquo;s <strong>Captures</strong>
+        drawer, erase every stored screenshot via <strong>Captures &rarr; Clear All Local Captures</strong>,
+        or uninstall SnapPage to permanently remove all local data from your browser.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions? Email
+        <a href="mailto:zikrurridhoafwani@outlook.com">zikrurridhoafwani@outlook.com</a> or open an
+        issue at
+        <a href="https://github.com/afwaniridho/snappage/issues">github.com/afwaniridho/snappage/issues</a>.
+      </p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+{
+  "name": "snappage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "afwaniridho <zikrurridhoafwani@outlook.com>",
+  "homepage": "https://afwaniridho.github.io/snappage/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/afwaniridho/snappage.git"
+  },
+  "bugs": {
+    "url": "https://github.com/afwaniridho/snappage/issues"
+  },
+  "keywords": [
+    "full-page-screenshot",
+    "webpage-screenshot",
+    "scrolling-screenshot",
+    "chrome-extension",
+    "firefox-addon",
+    "browser-extension",
+    "manifest-v3",
+    "screenshot-editor",
+    "blur-redaction",
+    "pdf-export",
+    "qa-tools",
+    "privacy-first",
+    "react",
+    "typescript",
+    "tailwindcss"
+  ],
+  "description": "Capture full-page screenshots without repeating sticky headers. Crop, annotate, blur-redact, add console context & export PNG/PDF.",
+  "scripts": {
+    "icons": "node scripts/generate-icons.mjs",
+    "store-assets": "node scripts/generate-store-assets.mjs",
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc --noEmit && vite build",
+    "build:firefox": "TARGET_BROWSER=firefox vite build --outDir dist-firefox",
+    "zip": "pnpm run build && node scripts/package-extension.mjs chrome",
+    "zip:firefox": "pnpm run build:firefox && node scripts/package-extension.mjs firefox"
+  },
+  "dependencies": {
+    "input-switch-polyfill": "^1.12.0",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^1.83.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@crxjs/vite-plugin": "^3.0.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/chrome": "^0.3.9",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0",
+    "vitest": "^4.1.12"
+  }
+}

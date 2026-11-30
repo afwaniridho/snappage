@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build & distribution outputs
+dist/
+dist-firefox/
+dist-packages/
+coverage/
+
+# Packaged extension archives & signing keys
+*.zip
+*.crx
+*.xpi
+*.nex
+*.pem
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# OS, logs & editor files
+.DS_Store
+Thumbs.db
+*.log
+*.tsbuildinfo
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Local store submission worksheet
+CHROMEWEBSTORE.md
