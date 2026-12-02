@@ -1,4 +1,5 @@
 import { defineManifest } from '@crxjs/vite-plugin';
+import pkg from './package.json' with { type: 'json' };
 
 const isFirefox = process.env.TARGET_BROWSER === 'firefox';
 
@@ -13,7 +14,7 @@ const baseManifest = {
   manifest_version: 3,
   name: 'SnapPage — Full-Page Screenshot & Local Editor',
   short_name: 'SnapPage',
-  version: '1.0.0',
+  version: pkg.version,
   description:
     'Capture full-page screenshots without repeating sticky headers. Crop, annotate, blur-redact, add console context & export PNG/PDF.',
   icons,
