@@ -370,167 +370,166 @@ async function executeCapture(
         });
         captureToOpen = { id: captureId, needsFallbackStitch: true };
       }
-      return;
-    }
-
-    // Full-page capture flow
-    await ext.scripting.executeScript({
-      target: { tabId: tab.id },
-      files: [captureScript],
-    });
-
-    const prepResp = await sendTabMessage<{ ok: boolean; result?: PrepareCaptureResult; error?: string }>(
-      tab.id,
-      { type: 'PREPARE_CAPTURE', hideStickyElements: options.hideStickyElements } satisfies ExtensionMessage,
-    );
-
-    if (!prepResp?.ok || !prepResp.result) {
-      throw new Error(prepResp?.error || 'Could not prepare page for capture');
-    }
-
-    pagePrepared = true;
-    const prep = prepResp.result;
-    const totalFrames = prep.scrollPositions.length;
-
-    const devContext = options.includeDevContext
-      ? await collectDevContext(tab, prep.viewportWidth, prep.viewportHeight, prep.dpr)
-      : undefined;
-
-    const fallbackFrames: CaptureFrame[] = [];
-
-    if (useOffscreen) {
-      await ensureOffscreenDocument();
-      const initRes = (await ext.runtime.sendMessage({
-        type: 'OFFSCREEN_INIT',
-        id: captureId,
-        url: tab.url || '',
-        title: tab.title || 'Untitled page',
-        mode: 'full',
-        totalWidthCss: prep.totalWidth,
-        totalHeightCss: prep.totalHeight,
-        dpr: prep.dpr,
-        devContext,
-      } satisfies ExtensionMessage)) as { ok: boolean; error?: string };
-
-      if (!initRes?.ok) {
-        throw new Error(initRes?.error || 'Failed to initialize offscreen canvas');
-      }
-    }
-
-    let coveredBottomCss = 0;
-
-    for (let index = 0; index < totalFrames; index++) {
-      if (activeCancelFlag) {
-        if (useOffscreen) {
-          await ext.runtime.sendMessage({ type: 'OFFSCREEN_ABORT' } satisfies ExtensionMessage);
-        }
-        return;
-      }
-
-      const targetY = prep.scrollPositions[index];
-      const pct = Math.round(((index + 1) / totalFrames) * 100);
-      await setBadgeProgress(`${pct}%`);
-      await broadcastStatus({
-        phase: 'capturing',
-        mode: 'full',
-        tabId: tab.id,
-        currentFrame: index + 1,
-        totalFrames,
-        stepLabel: `Capturing section ${index + 1} of ${totalFrames}…`,
+    } else {
+      // Full-page capture flow
+      await ext.scripting.executeScript({
+        target: { tabId: tab.id },
+        files: [captureScript],
       });
 
-      let actualScrollY = targetY;
-      if (index > 0) {
-        const scrollRes = await sendTabMessage<{
-          ok: boolean;
-          actualScrollY?: number;
-          error?: string;
-        }>(tab.id, {
-          type: 'SCROLL_TO',
-          y: targetY,
-          index,
-          hideStickyElements: options.hideStickyElements,
-        } satisfies ExtensionMessage);
+      const prepResp = await sendTabMessage<{ ok: boolean; result?: PrepareCaptureResult; error?: string }>(
+        tab.id,
+        { type: 'PREPARE_CAPTURE', hideStickyElements: options.hideStickyElements } satisfies ExtensionMessage,
+      );
 
-        if (!scrollRes?.ok) {
-          throw new Error(scrollRes?.error || 'Failed to scroll page');
-        }
-        actualScrollY = scrollRes.actualScrollY ?? targetY;
+      if (!prepResp?.ok || !prepResp.result) {
+        throw new Error(prepResp?.error || 'Could not prepare page for capture');
       }
 
-      const dataUrl = await captureVisibleTabWithRetry(tab.windowId);
-      if (activeCancelFlag) {
-        if (useOffscreen) {
-          await ext.runtime.sendMessage({ type: 'OFFSCREEN_ABORT' } satisfies ExtensionMessage);
-        }
-        return;
-      }
+      pagePrepared = true;
+      const prep = prepResp.result;
+      const totalFrames = prep.scrollPositions.length;
 
-      const cropTopCss = index === 0 ? 0 : Math.max(0, coveredBottomCss - actualScrollY);
-      const captureHeightCss = Math.max(1, prep.viewportHeight - cropTopCss);
-      coveredBottomCss = Math.max(coveredBottomCss, actualScrollY + prep.viewportHeight);
+      const devContext = options.includeDevContext
+        ? await collectDevContext(tab, prep.viewportWidth, prep.viewportHeight, prep.dpr)
+        : undefined;
 
-      const frame: CaptureFrame = {
-        index,
-        dataUrl,
-        scrollY: actualScrollY,
-        scrollX: 0,
-        viewportWidth: prep.viewportWidth,
-        viewportHeight: prep.viewportHeight,
-        dpr: prep.dpr,
-        cropTopCss,
-        captureHeightCss,
-      };
+      const fallbackFrames: CaptureFrame[] = [];
 
       if (useOffscreen) {
-        const addRes = (await ext.runtime.sendMessage({
-          type: 'OFFSCREEN_ADD_FRAME',
-          frame,
+        await ensureOffscreenDocument();
+        const initRes = (await ext.runtime.sendMessage({
+          type: 'OFFSCREEN_INIT',
+          id: captureId,
+          url: tab.url || '',
+          title: tab.title || 'Untitled page',
+          mode: 'full',
+          totalWidthCss: prep.totalWidth,
+          totalHeightCss: prep.totalHeight,
+          dpr: prep.dpr,
+          devContext,
         } satisfies ExtensionMessage)) as { ok: boolean; error?: string };
-        if (!addRes?.ok) {
-          throw new Error(addRes?.error || 'Offscreen stitching failed on frame');
+
+        if (!initRes?.ok) {
+          throw new Error(initRes?.error || 'Failed to initialize offscreen canvas');
         }
-      } else {
-        fallbackFrames.push(frame);
       }
-    }
 
-    if (pagePrepared && tab.id !== undefined) {
-      await restorePageSafely(tab.id);
-      pagePrepared = false;
-    }
+      let coveredBottomCss = 0;
 
-    await broadcastStatus({
-      phase: 'stitching',
-      mode: 'full',
-      tabId: tab.id,
-      currentFrame: totalFrames,
-      totalFrames,
-      stepLabel: 'Stitching full image…',
-    });
+      for (let index = 0; index < totalFrames; index++) {
+        if (activeCancelFlag) {
+          if (useOffscreen) {
+            await ext.runtime.sendMessage({ type: 'OFFSCREEN_ABORT' } satisfies ExtensionMessage);
+          }
+          return;
+        }
 
-    if (useOffscreen) {
-      const finalRes = (await ext.runtime.sendMessage({
-        type: 'OFFSCREEN_FINALIZE',
-      } satisfies ExtensionMessage)) as { ok: boolean; result?: StitchResult; error?: string };
-      if (!finalRes?.ok || !finalRes.result) {
-        throw new Error(finalRes?.error || 'Failed to finalize stitched image');
+        const targetY = prep.scrollPositions[index];
+        const pct = Math.round(((index + 1) / totalFrames) * 100);
+        await setBadgeProgress(`${pct}%`);
+        await broadcastStatus({
+          phase: 'capturing',
+          mode: 'full',
+          tabId: tab.id,
+          currentFrame: index + 1,
+          totalFrames,
+          stepLabel: `Capturing section ${index + 1} of ${totalFrames}…`,
+        });
+
+        let actualScrollY = targetY;
+        if (index > 0) {
+          const scrollRes = await sendTabMessage<{
+            ok: boolean;
+            actualScrollY?: number;
+            error?: string;
+          }>(tab.id, {
+            type: 'SCROLL_TO',
+            y: targetY,
+            index,
+            hideStickyElements: options.hideStickyElements,
+          } satisfies ExtensionMessage);
+
+          if (!scrollRes?.ok) {
+            throw new Error(scrollRes?.error || 'Failed to scroll page');
+          }
+          actualScrollY = scrollRes.actualScrollY ?? targetY;
+        }
+
+        const dataUrl = await captureVisibleTabWithRetry(tab.windowId);
+        if (activeCancelFlag) {
+          if (useOffscreen) {
+            await ext.runtime.sendMessage({ type: 'OFFSCREEN_ABORT' } satisfies ExtensionMessage);
+          }
+          return;
+        }
+
+        const cropTopCss = index === 0 ? 0 : Math.max(0, coveredBottomCss - actualScrollY);
+        const captureHeightCss = Math.max(1, prep.viewportHeight - cropTopCss);
+        coveredBottomCss = Math.max(coveredBottomCss, actualScrollY + prep.viewportHeight);
+
+        const frame: CaptureFrame = {
+          index,
+          dataUrl,
+          scrollY: actualScrollY,
+          scrollX: 0,
+          viewportWidth: prep.viewportWidth,
+          viewportHeight: prep.viewportHeight,
+          dpr: prep.dpr,
+          cropTopCss,
+          captureHeightCss,
+        };
+
+        if (useOffscreen) {
+          const addRes = (await ext.runtime.sendMessage({
+            type: 'OFFSCREEN_ADD_FRAME',
+            frame,
+          } satisfies ExtensionMessage)) as { ok: boolean; error?: string };
+          if (!addRes?.ok) {
+            throw new Error(addRes?.error || 'Offscreen stitching failed on frame');
+          }
+        } else {
+          fallbackFrames.push(frame);
+        }
       }
-      captureToOpen = { id: finalRes.result.captureId, needsFallbackStitch: false };
-    } else {
-      await savePendingSession({
-        id: captureId,
-        createdAt: Date.now(),
-        url: tab.url || '',
-        title: tab.title || 'Untitled page',
+
+      if (pagePrepared && tab.id !== undefined) {
+        await restorePageSafely(tab.id);
+        pagePrepared = false;
+      }
+
+      await broadcastStatus({
+        phase: 'stitching',
         mode: 'full',
-        totalWidthCss: prep.totalWidth,
-        totalHeightCss: prep.totalHeight,
-        dpr: prep.dpr,
-        frames: fallbackFrames,
-        devContext,
+        tabId: tab.id,
+        currentFrame: totalFrames,
+        totalFrames,
+        stepLabel: 'Stitching full image…',
       });
-      captureToOpen = { id: captureId, needsFallbackStitch: true };
+
+      if (useOffscreen) {
+        const finalRes = (await ext.runtime.sendMessage({
+          type: 'OFFSCREEN_FINALIZE',
+        } satisfies ExtensionMessage)) as { ok: boolean; result?: StitchResult; error?: string };
+        if (!finalRes?.ok || !finalRes.result) {
+          throw new Error(finalRes?.error || 'Failed to finalize stitched image');
+        }
+        captureToOpen = { id: finalRes.result.captureId, needsFallbackStitch: false };
+      } else {
+        await savePendingSession({
+          id: captureId,
+          createdAt: Date.now(),
+          url: tab.url || '',
+          title: tab.title || 'Untitled page',
+          mode: 'full',
+          totalWidthCss: prep.totalWidth,
+          totalHeightCss: prep.totalHeight,
+          dpr: prep.dpr,
+          frames: fallbackFrames,
+          devContext,
+        });
+        captureToOpen = { id: captureId, needsFallbackStitch: true };
+      }
     }
   } finally {
     if (pagePrepared && tab.id !== undefined) {
