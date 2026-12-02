@@ -373,10 +373,10 @@ export class StreamingStitcher {
 
       if (this.options.mode === 'area' && this.options.cropRect) {
         const crop = this.options.cropRect;
-        const sx = Math.max(0, Math.round(crop.x * frame.dpr));
-        const sy = Math.max(0, Math.round(crop.y * frame.dpr));
-        const sw = Math.min(bitmap.width - sx, Math.max(1, Math.round(crop.width * frame.dpr)));
-        const sh = Math.min(bitmap.height - sy, Math.max(1, Math.round(crop.height * frame.dpr)));
+        const sx = Math.min(Math.max(0, bitmap.width - 1), Math.max(0, Math.round(crop.x * frame.dpr)));
+        const sy = Math.min(Math.max(0, bitmap.height - 1), Math.max(0, Math.round(crop.y * frame.dpr)));
+        const sw = Math.max(1, Math.min(bitmap.width - sx, Math.round(crop.width * frame.dpr)));
+        const sh = Math.max(1, Math.min(bitmap.height - sy, Math.round(crop.height * frame.dpr)));
         this.ctx.drawImage(bitmap, sx, sy, sw, sh, 0, 0, this.contentWidthPx, this.contentHeightPx);
         return;
       }
