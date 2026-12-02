@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - Synced `manifest.config.ts` version directly with `package.json` as the single source of truth.
+- Simplified the extension title to `SnapPage - Full Page Screenshot & Local Editor`.
 
 ## [1.0.0] - 2026-11-30
 

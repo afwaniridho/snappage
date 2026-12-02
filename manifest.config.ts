@@ -12,7 +12,7 @@ const icons = {
 
 const baseManifest = {
   manifest_version: 3,
-  name: 'SnapPage — Full-Page Screenshot & Local Editor',
+  name: 'SnapPage - Full Page Screenshot & Local Editor',
   short_name: 'SnapPage',
   version: pkg.version,
   description:
@@ -20,7 +20,7 @@ const baseManifest = {
   icons,
   action: {
     default_popup: 'src/popup/index.html',
-    default_title: 'SnapPage — Full-Page Screenshot',
+    default_title: 'SnapPage - Full Page Screenshot',
     default_icon: icons,
   },
   permissions: isFirefox
