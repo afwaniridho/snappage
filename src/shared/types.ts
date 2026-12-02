@@ -7,6 +7,12 @@ export interface CaptureOptions {
   hideStickyElements: boolean;
 }
 
+export interface RatingPromptState {
+  exportCount: number;
+  dismissed: boolean;
+  rated: boolean;
+}
+
 export interface ConsoleErrorEntry {
   message: string;
   source?: string;

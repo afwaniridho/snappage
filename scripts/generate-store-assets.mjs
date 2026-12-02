@@ -199,7 +199,12 @@ function wrapHtml(bodyHtml, extraCss = '') {
 function sceneEditorAnnotate() {
   return wrapHtml(
     `
-    <div class="shell">
+    <div class="frame-outer">
+      <div class="callout-bar">
+        <span class="callout-pill">BUILT-IN LOCAL EDITOR</span>
+        <span class="callout-text">Crop, highlight with boxes &amp; arrows, and permanently blur sensitive data.</span>
+      </div>
+      <div class="shell">
       <header class="topbar">
         <div class="brand-group">
           <div class="logo-box">${BRAND_MARK_SVG}</div>
@@ -272,13 +277,15 @@ function sceneEditorAnnotate() {
                 <div class="card-label">BILLING CONTACT</div>
                 <div class="row-line">
                   <span>Primary Email</span>
-                  <span class="sensitive">finance-ops@acmecloud.dev</span>
+                  <span class="sensitive redact-wrap">
+                    finance-ops@acmecloud.dev
+                    <span class="blur-patch blur-inline-selected"></span>
+                  </span>
                 </div>
                 <div class="row-line">
                   <span>Card on File</span>
                   <span class="mono">•••• •••• •••• 4242</span>
                 </div>
-                <div class="blur-patch blur-email"></div>
               </div>
             </div>
 
@@ -286,7 +293,7 @@ function sceneEditorAnnotate() {
               <div class="keys-header">
                 <div>
                   <div class="card-label">PRODUCTION API CREDENTIALS</div>
-                  <div class="card-sub">Tokens blurred before sharing with QA or support</div>
+                  <div class="card-sub">Tokens blurred permanently before sharing with QA or support</div>
                 </div>
                 <div class="btn-mini">+ Rotate Secret</div>
               </div>
@@ -294,10 +301,12 @@ function sceneEditorAnnotate() {
               <div class="key-row">
                 <div>
                   <strong>Live Secret Token</strong>
-                  <div class="mono key-val">acme_key_98f7a6d5c4b3a2910e8f77d6c5b4a321</div>
+                  <div class="mono key-val redact-wrap">
+                    acme_key_98f7a6d5c4b3a2910e8f77d6c5b4a321
+                    <span class="blur-patch blur-inline"></span>
+                  </div>
                 </div>
                 <span class="status-ok">Active</span>
-                <div class="blur-patch blur-token"></div>
               </div>
 
               <div class="key-row">
@@ -309,11 +318,11 @@ function sceneEditorAnnotate() {
               </div>
             </div>
 
-            <svg class="vector-overlay" viewBox="0 0 980 540">
-              <line x1="650" y1="98" x2="510" y2="122" stroke="#dc2626" stroke-width="4" stroke-linecap="round" />
-              <polygon points="496,124 518,112 520,130" fill="#dc2626" />
-              <rect x="655" y="76" width="210" height="36" rx="8" fill="#18181b" />
-              <text x="760" y="99" text-anchor="middle" fill="#fafafa" font-size="13" font-weight="600">Check cycle invoice line</text>
+            <svg class="vector-overlay" viewBox="0 0 980 500">
+              <line x1="650" y1="92" x2="510" y2="116" stroke="#dc2626" stroke-width="4" stroke-linecap="round" />
+              <polygon points="496,118 518,106 520,124" fill="#dc2626" />
+              <rect x="655" y="70" width="210" height="36" rx="8" fill="#18181b" />
+              <text x="760" y="93" text-anchor="middle" fill="#fafafa" font-size="13" font-weight="600">Check cycle invoice line</text>
             </svg>
           </div>
         </div>
@@ -322,11 +331,20 @@ function sceneEditorAnnotate() {
           <span>−</span><strong>74%</strong><span>+</span><span class="zsep"></span><span class="fit-btn">Fit</span>
         </div>
       </main>
+      </div>
     </div>
     `,
     `
-    .shell { width: 1280px; height: 800px; display: flex; flex-direction: column; background: #f5f5f5; color: #171717; }
-    .topbar { height: 52px; padding: 0 16px; background: #fafafa; border-bottom: 1px solid #e2e2e2; display: flex; align-items: center; justify-content: space-between; }
+    .frame-outer { width: 1280px; height: 800px; display: flex; flex-direction: column; background: #141414; }
+    .callout-bar {
+      height: 52px; padding: 0 28px; background: #141414; color: #fafafa;
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      border-bottom: 1px solid #2b2b2b; flex-shrink: 0;
+    }
+    .callout-pill { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; padding: 3px 9px; border-radius: 999px; background: #fafafa; color: #141414; }
+    .callout-text { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; color: #f5f5f5; }
+    .shell { width: 1280px; flex: 1; display: flex; flex-direction: column; background: #f5f5f5; color: #171717; overflow: hidden; }
+    .topbar { height: 50px; padding: 0 16px; background: #fafafa; border-bottom: 1px solid #e2e2e2; display: flex; align-items: center; justify-content: space-between; }
     .brand-group { display: flex; align-items: center; gap: 10px; }
     .logo-box { width: 30px; height: 30px; border-radius: 8px; background: #171717; color: #fafafa; display: flex; align-items: center; justify-content: center; padding: 6px; }
     .title-row { display: flex; align-items: center; gap: 8px; font-size: 13px; }
@@ -340,8 +358,8 @@ function sceneEditorAnnotate() {
     .btn-sec { padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 500; background: #f2f2f2; border: 1px solid #dcdcdc; color: #171717; }
     .btn-pri { padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; background: #171717; color: #fafafa; }
 
-    .tooldock { height: 46px; background: #fafafa; border-bottom: 1px solid #e2e2e2; display: flex; align-items: center; justify-content: center; gap: 6px; }
-    .tool { padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 500; color: #525252; display: flex; align-items: center; gap: 6px; }
+    .tooldock { height: 44px; background: #fafafa; border-bottom: 1px solid #e2e2e2; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .tool { padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 500; color: #525252; display: flex; align-items: center; gap: 6px; }
     .tool.active { background: #171717; color: #fafafa; }
     .tool kbd { font-family: ui-monospace, monospace; font-size: 10px; opacity: 0.65; }
     .pill-opt { padding: 4px 10px; border-radius: 7px; font-size: 11.5px; font-weight: 500; border: 1px solid #dcdcdc; background: #f4f4f4; color: #525252; }
@@ -349,54 +367,60 @@ function sceneEditorAnnotate() {
     .hint { font-size: 11px; color: #737373; margin-left: 6px; }
 
     .workspace {
-      position: relative; flex: 1; padding: 26px 48px 0; display: flex; justify-content: center;
+      position: relative; flex: 1; padding: 20px 48px 0; display: flex; justify-content: center;
       background-color: #ededed;
       background-image: radial-gradient(#d4d4d4 1px, transparent 1px);
       background-size: 18px 18px;
     }
     .page-frame {
-      width: 980px; height: 676px; background: #ffffff; border-radius: 10px 10px 0 0;
+      width: 980px; height: 634px; background: #ffffff; border-radius: 10px 10px 0 0;
       outline: 1px solid rgba(0, 0, 0, 0.1);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
       overflow: hidden; position: relative;
     }
-    .page-nav { height: 56px; padding: 0 32px; border-bottom: 1px solid #ececec; display: flex; align-items: center; justify-content: space-between; }
+    .page-nav { height: 52px; padding: 0 32px; border-bottom: 1px solid #ececec; display: flex; align-items: center; justify-content: space-between; }
     .page-logo { font-weight: 700; font-size: 13px; letter-spacing: 0.08em; }
     .nav-links { display: flex; gap: 24px; font-size: 13px; color: #737373; }
     .active-link { color: #171717; font-weight: 600; }
-    .avatar-pill { font-size: 12px; padding: 6px 12px; border-radius: 999px; background: #f4f4f4; border: 1px solid #e5e5e5; }
+    .avatar-pill { font-size: 12px; padding: 5px 12px; border-radius: 999px; background: #f4f4f4; border: 1px solid #e5e5e5; }
 
-    .page-body { padding: 30px 36px; position: relative; }
-    .page-head { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 24px; }
-    .page-head h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
-    .page-head p { font-size: 13.5px; color: #666; margin-top: 4px; }
+    .page-body { padding: 24px 36px; position: relative; }
+    .page-head { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 20px; }
+    .page-head h2 { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
+    .page-head p { font-size: 13px; color: #666; margin-top: 3px; }
     .plan-badge { font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 8px; background: #171717; color: #fff; }
 
-    .cards-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
-    .card { position: relative; border: 1px solid #e5e5e5; border-radius: 12px; padding: 20px; background: #fcfcfc; }
+    .cards-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+    .card { position: relative; border: 1px solid #e5e5e5; border-radius: 12px; padding: 18px; background: #fcfcfc; }
     .card-label { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: #737373; margin-bottom: 8px; }
-    .card-val { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+    .card-val { font-size: 27px; font-weight: 700; letter-spacing: -0.02em; }
     .card-sub { font-size: 12.5px; color: #737373; margin-top: 4px; }
-    .red-box { position: absolute; inset: 10px; border: 3.5px solid #dc2626; border-radius: 8px; pointer-events: none; }
+    .red-box { position: absolute; inset: 9px; border: 3.5px solid #dc2626; border-radius: 8px; pointer-events: none; }
 
-    .row-line { display: flex; justify-content: space-between; padding: 8px 0; font-size: 13px; border-bottom: 1px solid #efefef; }
+    .row-line { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; font-size: 13px; border-bottom: 1px solid #efefef; }
     .row-line:last-of-type { border-bottom: none; }
     .sensitive { font-weight: 600; color: #171717; }
+    .redact-wrap { position: relative; display: inline-block; }
     .blur-patch {
       position: absolute; border-radius: 4px;
       backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      background: rgba(120, 120, 120, 0.14);
+      background: rgba(120, 120, 120, 0.16);
+    }
+    .blur-inline-selected {
+      inset: -4px -7px;
       outline: 2px solid #ffffff;
       box-shadow: 0 0 0 3px rgba(23, 23, 23, 0.55);
     }
-    .blur-email { right: 16px; top: 44px; width: 190px; height: 28px; }
-    .blur-token { left: 16px; bottom: 14px; width: 345px; height: 26px; outline: 1px dashed rgba(60, 60, 60, 0.45); box-shadow: none; }
+    .blur-inline {
+      inset: -3px -6px;
+      outline: 1.5px dashed rgba(60, 60, 60, 0.48);
+    }
 
-    .keys-card { padding: 22px; }
-    .keys-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .keys-card { padding: 20px; }
+    .keys-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .btn-mini { font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 8px; border: 1px solid #d4d4d4; background: #fff; }
     .key-row { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border: 1px solid #e8e8e8; border-radius: 10px; background: #fff; margin-bottom: 10px; }
-    .key-row strong { font-size: 13px; display: block; margin-bottom: 4px; }
+    .key-row strong { font-size: 13px; display: block; margin-bottom: 6px; }
     .key-val { font-size: 12.5px; color: #404040; }
     .status-ok { font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #f0f0f0; color: #262626; }
 
@@ -433,9 +457,9 @@ function scenePopupCapture() {
             <h1>Clean scrolling captures without repeating sticky headers.</h1>
             <p class="lead">SnapPage automatically suppresses fixed navigation bars after frame 0, stitches every viewport locally, and optionally appends console error context for instant bug reports.</p>
             <div class="feature-grid">
-              <div class="fcard"><strong>Zero Cloud</strong><span>100% local canvas stitching &amp; IndexedDB vault</span></div>
+              <div class="fcard"><strong>Zero Cloud</strong><span>100% offline browser stitching &amp; private local history</span></div>
               <div class="fcard"><strong>Sticky Header Fix</strong><span>Fixed &amp; sticky navbars never repeat mid-page</span></div>
-              <div class="fcard"><strong>QA Dev Context</strong><span>URL, timestamp &amp; console.error footer</span></div>
+              <div class="fcard"><strong>QA Dev Context</strong><span>URL, timestamp &amp; console error footer</span></div>
               <div class="fcard"><strong>PNG &amp; PDF Export</strong><span>Paginated A4 or single continuous PDF sheet</span></div>
             </div>
           </div>
@@ -567,7 +591,12 @@ function scenePopupCapture() {
 function sceneDevContextDark() {
   return wrapHtml(
     `
-    <div class="shell">
+    <div class="frame-outer">
+      <div class="callout-bar">
+        <span class="callout-pill">QA &amp; DEVELOPER CONTEXT</span>
+        <span class="callout-text">Auto-attach URL, viewport &amp; console errors to screenshots for instant bug reports.</span>
+      </div>
+      <div class="shell">
       <header class="topbar">
         <div class="brand-group">
           <div class="logo-box">${BRAND_MARK_SVG}</div>
@@ -631,10 +660,19 @@ function sceneDevContextDark() {
           </div>
         </div>
       </main>
+      </div>
     </div>
     `,
     `
-    .shell { width: 1280px; height: 800px; display: flex; flex-direction: column; background: #1c1c1c; color: #f5f5f5; position: relative; }
+    .frame-outer { width: 1280px; height: 800px; display: flex; flex-direction: column; background: #101010; }
+    .callout-bar {
+      height: 52px; padding: 0 28px; background: #0f0f0f; color: #fafafa;
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      border-bottom: 1px solid #262626; flex-shrink: 0;
+    }
+    .callout-pill { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; padding: 3px 9px; border-radius: 999px; background: #fafafa; color: #121212; }
+    .callout-text { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; color: #f5f5f5; }
+    .shell { width: 1280px; flex: 1; display: flex; flex-direction: column; background: #1c1c1c; color: #f5f5f5; position: relative; overflow: hidden; }
     .topbar { height: 52px; padding: 0 16px; background: #161616; border-bottom: 1px solid #2e2e2e; display: flex; align-items: center; justify-content: space-between; }
     .brand-group { display: flex; align-items: center; gap: 10px; }
     .logo-box { width: 30px; height: 30px; border-radius: 8px; background: #f2f2f2; color: #161616; padding: 6px; }
@@ -695,8 +733,8 @@ function sceneStickyComparison() {
     `
     <div class="wrap">
       <div class="header">
-        <div class="badge">STICKY HEADER SUPPRESSION</div>
-        <h1>Zero repeating navbars or floating widgets.</h1>
+        <div class="badge">FULL-PAGE SCROLLING SCREENSHOT · FREE &amp; 100% LOCAL</div>
+        <h1>Zero repeating sticky headers or floating widgets.</h1>
       </div>
 
       <div class="cols">
@@ -755,17 +793,113 @@ function sceneStickyComparison() {
   );
 }
 
+function sceneExportsPrivacy() {
+  return wrapHtml(
+    `
+    <div class="wrap">
+      <div class="header">
+        <div class="badge">FLEXIBLE LOCAL EXPORTS · ZERO CLOUD</div>
+        <h1>Save webpages as PNG or PDF — 100% offline.</h1>
+        <p class="sub">No accounts, no watermarks, no tracking, and no broad website permissions.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="card-tag">CLIPBOARD</div>
+          <h2>One-Click Copy</h2>
+          <p>Paste crisp full-resolution screenshots directly into Slack, Jira, Linear, GitHub issues, or docs.</p>
+          <div class="preview-chip mono">Copied · 1440 × 3840 px</div>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">LOSSLESS IMAGE</div>
+          <h2>Download PNG</h2>
+          <p>Export pixel-accurate PNG files with permanent Gaussian blur redactions and clean vector annotations.</p>
+          <div class="preview-chip mono">snappage-billing-2026.png</div>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">PRINT READY</div>
+          <h2>Paginated A4 PDF</h2>
+          <p>Automatically splits tall web captures across standard A4 pages for invoices, receipts, and reports.</p>
+          <div class="preview-chip mono">A4 Multi-Page · Print Ready</div>
+        </div>
+
+        <div class="card">
+          <div class="card-tag">UNINTERRUPTED</div>
+          <h2>Single Continuous PDF</h2>
+          <p>Keep entire landing pages or documentation threads on one seamless vertical PDF sheet with zero page breaks.</p>
+          <div class="preview-chip mono">1 Continuous Sheet · Full Width</div>
+        </div>
+      </div>
+
+      <div class="trust-bar">
+        <div class="trust-item"><strong>✓ Free Forever</strong><span>No paywalled PDF or blur tools</span></div>
+        <div class="trust-sep"></div>
+        <div class="trust-item"><strong>✓ Zero Uploads</strong><span>Every pixel stays in your browser</span></div>
+        <div class="trust-sep"></div>
+        <div class="trust-item"><strong>✓ No Login Required</strong><span>Install and capture in one click</span></div>
+        <div class="trust-sep"></div>
+        <div class="trust-item"><strong>✓ Minimal Permissions</strong><span>Only active tab on click</span></div>
+      </div>
+    </div>
+    `,
+    `
+    .wrap {
+      width: 1280px; height: 800px; padding: 52px 68px;
+      background: linear-gradient(180deg, #f6f6f6 0%, #ececec 100%);
+      color: #171717; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .header { text-align: center; }
+    .badge {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+      padding: 4px 11px; border-radius: 999px; background: #171717; color: #fafafa; margin-bottom: 12px;
+    }
+    .header h1 { font-size: 36px; letter-spacing: -0.03em; margin-bottom: 8px; }
+    .sub { font-size: 16px; color: #525252; }
+
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin: 24px 0; flex: 1; }
+    .card {
+      background: #ffffff; border: 1px solid #dedede; border-radius: 16px;
+      padding: 26px 28px; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+    }
+    .card-tag {
+      display: inline-block; align-self: flex-start;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em;
+      padding: 4px 9px; border-radius: 6px; background: #f2f2f2; color: #525252;
+      border: 1px solid #e5e5e5; margin-bottom: 10px;
+    }
+    .card h2 { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .card p { font-size: 14px; line-height: 1.5; color: #525252; margin-bottom: 16px; }
+    .preview-chip {
+      align-self: flex-start; font-size: 12px; padding: 6px 11px; border-radius: 8px;
+      background: #171717; color: #fafafa;
+    }
+
+    .trust-bar {
+      background: #141414; color: #fafafa; border-radius: 14px; padding: 18px 28px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .trust-item { display: flex; flex-direction: column; gap: 2px; }
+    .trust-item strong { font-size: 13.5px; color: #fafafa; }
+    .trust-item span { font-size: 12px; color: #a3a3a3; }
+    .trust-sep { width: 1px; height: 30px; background: #2e2e2e; }
+    `,
+  );
+}
+
 function scenePromoSmall() {
   return wrapHtml(
     `
     <div class="tile">
       <div class="top">
         <div class="icon">${BRAND_MARK_SVG}</div>
-        <span class="tag">100% LOCAL</span>
+        <span class="tag">FREE · 100% LOCAL</span>
       </div>
       <div class="text">
         <h1>SnapPage</h1>
-        <p>Clean full-page screenshots, blur redaction &amp; PDF export.</p>
+        <p>Clean full-page screenshots, blur &amp; PDF — offline.</p>
       </div>
       <div class="chips">
         <span>No Sticky Repeats</span>
@@ -798,14 +932,14 @@ function scenePromoMarquee() {
       <div class="left">
         <div class="brand">
           <div class="icon">${BRAND_MARK_SVG}</div>
-          <span>SNAPPAGE · MANIFEST V3</span>
+          <span>SNAPPAGE · FREE &amp; 100% LOCAL</span>
         </div>
         <h1>Full-page screenshots,<br/>without the clutter.</h1>
-        <p>Auto-scroll capture that suppresses repeating sticky headers, attaches console errors for QA, redacts sensitive data, and exports PNG or PDF 100% locally.</p>
+        <p>Clean scrolling screen capture that hides repeating sticky headers, attaches QA console errors, blurs sensitive data, and saves PNG or PDF offline.</p>
         <div class="pills">
-          <span>Sticky Header Fix</span>
+          <span>No Sticky Repeats</span>
           <span>Blur Redaction</span>
-          <span>Dev Context Footer</span>
+          <span>QA Dev Context</span>
           <span>Zero Cloud Tracking</span>
         </div>
       </div>
@@ -813,13 +947,53 @@ function scenePromoMarquee() {
       <div class="right">
         <div class="mock-card">
           <div class="mc-top">
-            <strong>Local Editor</strong>
-            <span>PNG · PDF · Clipboard</span>
+            <div class="mc-tools">
+              <span class="mc-dot"></span>
+              <strong>SnapPage Editor</strong>
+              <span class="mc-tool">Crop</span>
+              <span class="mc-tool">Box</span>
+              <span class="mc-tool active">Blur</span>
+            </div>
+            <span class="mc-exports">Copy · PNG · PDF</span>
           </div>
           <div class="mc-canvas">
-            <div class="mc-box"></div>
-            <div class="mc-blur"></div>
-            <div class="mc-footer mono">URL · TIMESTAMP · 0 CONSOLE ERRORS</div>
+            <div class="mc-page">
+              <div class="mc-nav">
+                <span class="mc-brand">ACME CLOUD</span>
+                <span class="mc-nav-pill">Billing &amp; Keys</span>
+              </div>
+              <div class="mc-grid">
+                <div class="mc-stat">
+                  <div class="mc-lbl">CYCLE TOTAL</div>
+                  <div class="mc-val tabular">$428.00</div>
+                  <div class="mc-redbox"></div>
+                </div>
+                <div class="mc-stat">
+                  <div class="mc-lbl">PRIMARY EMAIL</div>
+                  <div class="mc-redact-wrap">
+                    <span class="mc-val-sm">ops@acme.dev</span>
+                    <span class="mc-blur-patch"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="mc-keyrow">
+                <div>
+                  <div class="mc-lbl">LIVE API KEY</div>
+                  <div class="mc-redact-wrap">
+                    <span class="mono mc-key">acme_key_98f7a6d5c4b3a2910e8f</span>
+                    <span class="mc-blur-patch"></span>
+                  </div>
+                </div>
+                <span class="mc-ok">Active</span>
+              </div>
+            </div>
+            <div class="mc-footer mono">
+              <div class="mc-foot-row">
+                <span class="mc-foot-title">SNAPPAGE DEV CONTEXT</span>
+                <span class="mc-err-badge">2 CONSOLE ERRORS</span>
+              </div>
+              <div class="mc-err-text">[ERROR] POST /v1/intent 502 (Bad Gateway)</div>
+            </div>
           </div>
         </div>
       </div>
@@ -827,44 +1001,76 @@ function scenePromoMarquee() {
     `,
     `
     .marquee {
-      width: 1400px; height: 560px; padding: 56px 72px;
-      background: linear-gradient(135deg, #101010 0%, #232323 100%);
-      color: #fafafa; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center;
+      width: 1400px; height: 560px; padding: 52px 68px;
+      background: linear-gradient(135deg, #101010 0%, #222222 100%);
+      color: #fafafa; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 48px; align-items: center;
     }
-    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #a3a3a3; }
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #b5b5b5; }
     .icon { width: 38px; height: 38px; border-radius: 10px; background: #fafafa; color: #101010; padding: 7px; }
     h1 { font-size: 52px; line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 18px; }
-    p { font-size: 17px; line-height: 1.55; color: #bdbdbd; max-width: 590px; margin-bottom: 26px; }
+    p { font-size: 17px; line-height: 1.55; color: #c4c4c4; max-width: 580px; margin-bottom: 26px; }
     .pills { display: flex; flex-wrap: wrap; gap: 10px; }
     .pills span { font-size: 12.5px; font-weight: 500; padding: 7px 13px; border-radius: 8px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); color: #f5f5f5; }
 
     .mock-card {
-      background: #1a1a1a; border: 1px solid rgba(255,255,255,0.16); border-radius: 16px;
-      padding: 16px; box-shadow: 0 30px 70px rgba(0,0,0,0.5);
+      background: #181818; border: 1px solid rgba(255,255,255,0.16); border-radius: 16px;
+      padding: 14px; box-shadow: 0 30px 70px rgba(0,0,0,0.55);
     }
-    .mc-top { display: flex; justify-content: space-between; font-size: 12.5px; color: #d4d4d4; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 14px; }
-    .mc-canvas { background: #ffffff; border-radius: 10px; height: 330px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
-    .mc-box { position: absolute; top: 36px; left: 32px; width: 200px; height: 86px; border: 4px solid #dc2626; border-radius: 8px; }
-    .mc-blur { position: absolute; top: 150px; left: 32px; width: 290px; height: 38px; border-radius: 5px; background: repeating-linear-gradient(90deg, #d4d4d4 0 12px, #e5e5e5 12px 24px); filter: blur(4px); }
-    .mc-footer { background: #141414; color: #d4d4d4; font-size: 11.5px; padding: 14px 18px; border-top: 1px solid #2e2e2e; }
+    .mc-top { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: #d4d4d4; padding-bottom: 11px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 12px; }
+    .mc-tools { display: flex; align-items: center; gap: 7px; }
+    .mc-dot { width: 8px; height: 8px; border-radius: 50%; background: #fafafa; }
+    .mc-tool { font-size: 10.5px; padding: 2px 7px; border-radius: 5px; background: #262626; color: #a3a3a3; }
+    .mc-tool.active { background: #fafafa; color: #141414; font-weight: 600; }
+    .mc-exports { font-size: 11px; color: #a3a3a3; }
+
+    .mc-canvas { background: #ffffff; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; color: #171717; }
+    .mc-page { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 12px; }
+    .mc-nav { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid #ececec; }
+    .mc-brand { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #171717; }
+    .mc-nav-pill { font-size: 10.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #f2f2f2; color: #404040; }
+
+    .mc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .mc-stat { position: relative; background: #fafafa; border: 1px solid #e5e5e5; border-radius: 9px; padding: 12px 14px; }
+    .mc-lbl { font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em; color: #737373; margin-bottom: 5px; }
+    .mc-val { font-size: 21px; font-weight: 700; color: #171717; }
+    .mc-val-sm { font-size: 13px; font-weight: 600; color: #171717; }
+    .mc-redbox { position: absolute; inset: 5px; border: 3px solid #dc2626; border-radius: 6px; }
+
+    .mc-redact-wrap { position: relative; display: inline-block; }
+    .mc-blur-patch {
+      position: absolute; inset: -3px -5px; border-radius: 4px;
+      backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
+      background: rgba(110, 110, 110, 0.22);
+      outline: 1.5px solid rgba(23, 23, 23, 0.45);
+    }
+
+    .mc-keyrow { display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; border-radius: 9px; border: 1px solid #e5e5e5; background: #fcfcfc; }
+    .mc-key { font-size: 11.5px; color: #404040; }
+    .mc-ok { font-size: 10.5px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #efefef; color: #262626; }
+
+    .mc-footer { background: #121212; color: #d4d4d4; padding: 13px 18px; border-top: 1px solid #2b2b2b; display: flex; flex-direction: column; gap: 6px; }
+    .mc-foot-row { display: flex; justify-content: space-between; align-items: center; }
+    .mc-foot-title { font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; color: #f5f5f5; }
+    .mc-err-badge { font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: #3f1717; border: 1px solid #991b1b; color: #fca5a5; }
+    .mc-err-text { font-size: 11px; color: #fca5a5; }
     `,
   );
 }
 
 const ASSETS = [
   {
-    name: 'screenshot-1-editor-annotate.png',
+    name: 'screenshot-1-sticky-headers.png',
+    width: 1280,
+    height: 800,
+    html: sceneStickyComparison(),
+    docsName: 'sticky-comparison.png',
+  },
+  {
+    name: 'screenshot-2-editor-annotate.png',
     width: 1280,
     height: 800,
     html: sceneEditorAnnotate(),
     docsName: 'editor-light.png',
-  },
-  {
-    name: 'screenshot-2-popup-capture.png',
-    width: 1280,
-    height: 800,
-    html: scenePopupCapture(),
-    docsName: 'popup-light.png',
   },
   {
     name: 'screenshot-3-dev-context-qa.png',
@@ -874,11 +1080,18 @@ const ASSETS = [
     docsName: 'editor-dark.png',
   },
   {
-    name: 'screenshot-4-sticky-headers.png',
+    name: 'screenshot-4-popup-capture.png',
     width: 1280,
     height: 800,
-    html: sceneStickyComparison(),
-    docsName: 'sticky-comparison.png',
+    html: scenePopupCapture(),
+    docsName: 'popup-light.png',
+  },
+  {
+    name: 'screenshot-5-exports-privacy.png',
+    width: 1280,
+    height: 800,
+    html: sceneExportsPrivacy(),
+    docsName: 'exports-privacy.png',
   },
   {
     name: 'promo-small-440x280.png',
@@ -898,6 +1111,12 @@ function main() {
   const chrome = findChrome();
   fs.mkdirSync(STORE_DIR, { recursive: true });
   fs.mkdirSync(DOCS_ASSETS_DIR, { recursive: true });
+
+  for (const existing of fs.readdirSync(STORE_DIR)) {
+    if (existing.endsWith('.png')) {
+      fs.rmSync(path.join(STORE_DIR, existing));
+    }
+  }
 
   if (!fs.existsSync(ICON_SRC)) {
     throw new Error(`Missing source icon at ${ICON_SRC}`);

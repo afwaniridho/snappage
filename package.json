@@ -1,6 +1,6 @@
 {
   "name": "snappage",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -30,7 +30,7 @@
     "typescript",
     "tailwindcss"
   ],
-  "description": "Capture full-page screenshots without repeating sticky headers. Crop, annotate, blur-redact, add console context & export PNG/PDF.",
+  "description": "Full-page screen capture without repeating sticky headers. Annotate, blur sensitive data, add QA console errors & save PNG/PDF.",
   "scripts": {
     "icons": "node scripts/generate-icons.mjs",
     "store-assets": "node scripts/generate-store-assets.mjs",

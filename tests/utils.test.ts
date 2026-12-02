@@ -5,7 +5,8 @@ import {
   getHostname,
   truncateMiddle,
 } from '../src/lib/domUtils';
-import { isCapturableUrl } from '../src/shared/browser';
+import { getStoreReviewUrl, isCapturableUrl } from '../src/shared/browser';
+import { RATING_MILESTONE, shouldShowRatingPrompt } from '../src/shared/storage';
 
 describe('domUtils', () => {
   it('formats byte sizes across B, KB, and MB ranges', () => {
@@ -56,5 +57,35 @@ describe('isCapturableUrl', () => {
     expect(isCapturableUrl('https://chromewebstore.google.com/detail/foo/bar')).toBe(false);
     expect(isCapturableUrl('https://chrome.google.com/webstore/category/extensions')).toBe(false);
     expect(isCapturableUrl('https://addons.mozilla.org/en-US/firefox/')).toBe(false);
+  });
+});
+
+describe('rating prompt & review url helpers', () => {
+  it('resolves Chrome Web Store, Firefox AMO, and GitHub fallback review URLs', () => {
+    const validChromeId = 'abcdefghijklmnopabcdefghijklmnop';
+    expect(getStoreReviewUrl(validChromeId, 'Mozilla/5.0 Chrome/131.0.0.0')).toBe(
+      `https://chromewebstore.google.com/detail/${validChromeId}/reviews`,
+    );
+    expect(getStoreReviewUrl('snappage@local.extension', 'Mozilla/5.0 Firefox/133.0')).toBe(
+      'https://addons.mozilla.org/firefox/addon/snappage/reviews/',
+    );
+    expect(getStoreReviewUrl('invalid-dev-id', 'Mozilla/5.0 Chrome/131.0.0.0')).toBe(
+      'https://github.com/afwaniridho/snappage',
+    );
+  });
+
+  it('shows rating prompt only after reaching milestone and before dismiss or rate', () => {
+    expect(shouldShowRatingPrompt({ exportCount: RATING_MILESTONE - 1, dismissed: false, rated: false })).toBe(
+      false,
+    );
+    expect(shouldShowRatingPrompt({ exportCount: RATING_MILESTONE, dismissed: false, rated: false })).toBe(
+      true,
+    );
+    expect(shouldShowRatingPrompt({ exportCount: RATING_MILESTONE + 2, dismissed: true, rated: false })).toBe(
+      false,
+    );
+    expect(shouldShowRatingPrompt({ exportCount: RATING_MILESTONE + 2, dismissed: false, rated: true })).toBe(
+      false,
+    );
   });
 });

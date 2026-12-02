@@ -12,15 +12,15 @@ const icons = {
 
 const baseManifest = {
   manifest_version: 3,
-  name: 'SnapPage - Full Page Screenshot & Local Editor',
-  short_name: 'SnapPage',
+  default_locale: 'en',
+  name: '__MSG_appName__',
+  short_name: '__MSG_appShortName__',
   version: pkg.version,
-  description:
-    'Capture full-page screenshots without repeating sticky headers. Crop, annotate, blur-redact, add console context & export PNG/PDF.',
+  description: '__MSG_appDesc__',
   icons,
   action: {
     default_popup: 'src/popup/index.html',
-    default_title: 'SnapPage - Full Page Screenshot',
+    default_title: '__MSG_actionTitle__',
     default_icon: icons,
   },
   permissions: isFirefox
@@ -40,7 +40,7 @@ const baseManifest = {
       suggested_key: {
         default: 'Alt+Shift+P',
       },
-      description: 'Capture full page screenshot',
+      description: '__MSG_commandCaptureFullPage__',
     },
   },
   ...(isFirefox

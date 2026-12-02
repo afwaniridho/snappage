@@ -1,0 +1,17 @@
+{
+  "appName": {
+    "message": "SnapPage - Captura de Tela Inteira, Editor e PDF"
+  },
+  "appShortName": {
+    "message": "SnapPage"
+  },
+  "appDesc": {
+    "message": "Capture páginas inteiras sem cabeçalhos fixos repetidos. Anote, desfoque dados sensíveis, adicione erros QA e salve PNG ou PDF."
+  },
+  "actionTitle": {
+    "message": "SnapPage - Captura de Tela Inteira"
+  },
+  "commandCaptureFullPage": {
+    "message": "Capturar tela inteira"
+  }
+}

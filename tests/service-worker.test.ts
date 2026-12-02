@@ -21,8 +21,11 @@ type MessageListener = (
   sendResponse: (response?: unknown) => void,
 ) => boolean | undefined;
 
+type InstalledListener = (details: chrome.runtime.InstalledDetails) => void;
+
 interface ChromeMockEnv {
   listener: MessageListener;
+  installedListener: InstalledListener | null;
   runtimeSendMessage: ReturnType<typeof vi.fn>;
   tabsCreate: ReturnType<typeof vi.fn>;
   offscreenCreateDocument: ReturnType<typeof vi.fn>;
@@ -70,6 +73,7 @@ async function setupServiceWorker(options?: { withOffscreen?: boolean }): Promis
 
   const withOffscreen = options?.withOffscreen ?? true;
   let registeredListener: MessageListener | null = null;
+  let registeredInstalledListener: InstalledListener | null = null;
   let activeCaptureId = 'missing-id';
 
   const sessionStorage = createStorageArea();
@@ -123,6 +127,11 @@ async function setupServiceWorker(options?: { withOffscreen?: boolean }): Promis
       onMessage: {
         addListener: vi.fn((fn: MessageListener) => {
           registeredListener = fn;
+        }),
+      },
+      onInstalled: {
+        addListener: vi.fn((fn: InstalledListener) => {
+          registeredInstalledListener = fn;
         }),
       },
       sendMessage: runtimeSendMessage,
@@ -196,6 +205,7 @@ async function setupServiceWorker(options?: { withOffscreen?: boolean }): Promis
 
   return {
     listener: registeredListener,
+    installedListener: registeredInstalledListener,
     runtimeSendMessage,
     tabsCreate,
     offscreenCreateDocument,
@@ -368,6 +378,20 @@ describe('service-worker capture completion', () => {
     expect(env.runtimeSendMessage).toHaveBeenCalledWith({
       type: 'CAPTURE_COMPLETE',
       captureId: savedSession.id,
+    });
+  });
+
+  it('opens the welcome guide only on fresh install', async () => {
+    const env = await setupServiceWorker({ withOffscreen: true });
+    expect(env.installedListener).not.toBeNull();
+
+    env.installedListener!({ reason: 'update' as chrome.runtime.OnInstalledReason });
+    expect(env.tabsCreate).not.toHaveBeenCalled();
+
+    env.installedListener!({ reason: 'install' as chrome.runtime.OnInstalledReason });
+    expect(env.tabsCreate).toHaveBeenCalledTimes(1);
+    expect(env.tabsCreate).toHaveBeenCalledWith({
+      url: 'chrome-extension://test-ext-id/src/welcome/index.html',
     });
   });
 });

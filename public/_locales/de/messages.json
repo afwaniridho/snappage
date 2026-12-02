@@ -1,0 +1,17 @@
+{
+  "appName": {
+    "message": "SnapPage - Ganze Seite Screenshot, Bildschirmfoto & PDF"
+  },
+  "appShortName": {
+    "message": "SnapPage"
+  },
+  "appDesc": {
+    "message": "Ganze Webseiten ohne doppelte Sticky-Header aufnehmen. Markieren, sensible Daten verwischen, QA-Fehler anfügen & als PNG/PDF."
+  },
+  "actionTitle": {
+    "message": "SnapPage - Ganze Seite Screenshot"
+  },
+  "commandCaptureFullPage": {
+    "message": "Ganze Webseite aufnehmen"
+  }
+}

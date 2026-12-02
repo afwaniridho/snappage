@@ -17,7 +17,16 @@ import {
 } from '../lib/canvasExport';
 import { buildExportFilename, generateId } from '../lib/domUtils';
 import { stitchFrames } from '../lib/stitcher';
-import { getThemePreference, setThemePreference } from '../shared/storage';
+import {
+  DEFAULT_RATING_STATE,
+  dismissRatingPrompt,
+  getRatingPromptState,
+  getThemePreference,
+  incrementExportCount,
+  markRatingSubmitted,
+  setThemePreference,
+  shouldShowRatingPrompt,
+} from '../shared/storage';
 import type {
   Annotation,
   CaptureRecord,
@@ -25,10 +34,12 @@ import type {
   EditorTool,
   NewAnnotation,
   PdfLayout,
+  RatingPromptState,
   ThemePreference,
 } from '../shared/types';
 import { EditorCanvas } from './components/EditorCanvas';
 import { HistoryDrawer } from './components/HistoryDrawer';
+import { RatingBanner } from './components/RatingBanner';
 import { ANNOTATION_COLORS, ToolDock } from './components/ToolDock';
 import { TopBar } from './components/TopBar';
 import { ZoomBar } from './components/ZoomBar';
@@ -69,6 +80,7 @@ export function EditorApp() {
   const [exporting, setExporting] = useState<boolean>(false);
   const [historyOpen, setHistoryOpen] = useState<boolean>(false);
   const [statusMessage, setStatusMessage] = useState<string>('');
+  const [ratingState, setRatingState] = useState<RatingPromptState>(DEFAULT_RATING_STATE);
 
   const { state: docState, canUndo, canRedo, hasEdits, commit, undo, redo, reset } =
     useEditorHistory();
@@ -106,9 +118,13 @@ export function EditorApp() {
 
     const bootstrap = async () => {
       try {
-        const savedTheme = await getThemePreference();
+        const [savedTheme, savedRating] = await Promise.all([
+          getThemePreference(),
+          getRatingPromptState(),
+        ]);
         if (active) {
           setTheme(savedTheme);
+          setRatingState(savedRating);
           if (savedTheme !== 'system') {
             document.documentElement.setAttribute('data-theme', savedTheme);
           }
@@ -277,6 +293,21 @@ export function EditorApp() {
     }
   }, [capture, docState.annotations, docState.crop]);
 
+  const recordSuccessfulExport = useCallback(async () => {
+    const next = await incrementExportCount();
+    setRatingState(next);
+  }, []);
+
+  const handleDismissRating = useCallback(async () => {
+    const next = await dismissRatingPrompt();
+    setRatingState(next);
+  }, []);
+
+  const handleRateSnapPage = useCallback(async () => {
+    const next = await markRatingSubmitted();
+    setRatingState(next);
+  }, []);
+
   const handleCopyPng = useCallback(async () => {
     if (!capture || exporting) return;
     setExporting(true);
@@ -285,13 +316,14 @@ export function EditorApp() {
       await copyCanvasToClipboard(canvas);
       setCopied(true);
       setStatusMessage('Screenshot copied to clipboard');
+      void recordSuccessfulExport();
       setTimeout(() => setCopied(false), 1800);
     } catch (err) {
       setStatusMessage(err instanceof Error ? err.message : 'Failed to copy image');
     } finally {
       setExporting(false);
     }
-  }, [capture, exporting, renderExportCanvas]);
+  }, [capture, exporting, recordSuccessfulExport, renderExportCanvas]);
 
   const handleDownloadPng = useCallback(async () => {
     if (!capture || exporting) return;
@@ -301,10 +333,11 @@ export function EditorApp() {
       const blob = await canvasToPngBlob(canvas);
       triggerBlobDownload(blob, buildExportFilename(capture.url, 'png'));
       setStatusMessage('PNG exported');
+      void recordSuccessfulExport();
     } finally {
       setExporting(false);
     }
-  }, [capture, exporting, renderExportCanvas]);
+  }, [capture, exporting, recordSuccessfulExport, renderExportCanvas]);
 
   const handleDownloadPdf = useCallback(
     async (layout: PdfLayout) => {
@@ -314,11 +347,12 @@ export function EditorApp() {
         const canvas = await renderExportCanvas();
         exportCanvasToPdf(canvas, buildExportFilename(capture.url, 'pdf'), layout);
         setStatusMessage(`PDF exported (${layout})`);
+        void recordSuccessfulExport();
       } finally {
         setExporting(false);
       }
     },
-    [capture, exporting, renderExportCanvas],
+    [capture, exporting, recordSuccessfulExport, renderExportCanvas],
   );
 
   const handleSelectCaptureFromHistory = useCallback(
@@ -511,6 +545,13 @@ export function EditorApp() {
             onCommitAnnotationMove={handleCommitAnnotationMove}
             onChangeDraftCrop={setDraftCrop}
           />
+
+          {shouldShowRatingPrompt(ratingState) && (
+            <RatingBanner
+              onRate={() => void handleRateSnapPage()}
+              onDismiss={() => void handleDismissRating()}
+            />
+          )}
 
           <ZoomBar
             zoom={zoom}
