@@ -1,0 +1,17 @@
+{
+  "appName": {
+    "message": "SnapPage - 网页长截图、全屏截图与本地PDF导出"
+  },
+  "appShortName": {
+    "message": "SnapPage"
+  },
+  "appDesc": {
+    "message": "无重复吸顶导航栏的网页长截图工具。支持标注、敏感信息模糊打码、附加控制台错误上下文及本地导出PNG/PDF，完全离线免费。"
+  },
+  "actionTitle": {
+    "message": "SnapPage - 网页长截图"
+  },
+  "commandCaptureFullPage": {
+    "message": "截取完整网页长图"
+  }
+}

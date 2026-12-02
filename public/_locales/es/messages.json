@@ -1,0 +1,17 @@
+{
+  "appName": {
+    "message": "SnapPage - Captura de Pantalla Completa, Editor y PDF"
+  },
+  "appShortName": {
+    "message": "SnapPage"
+  },
+  "appDesc": {
+    "message": "Captura páginas web completas sin encabezados fijos repetidos. Anota, difumina datos sensibles, añade errores y guarda PNG/PDF."
+  },
+  "actionTitle": {
+    "message": "SnapPage - Captura de Pantalla Completa"
+  },
+  "commandCaptureFullPage": {
+    "message": "Capturar pantalla completa"
+  }
+}

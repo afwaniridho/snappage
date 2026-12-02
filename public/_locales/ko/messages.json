@@ -1,0 +1,17 @@
+{
+  "appName": {
+    "message": "SnapPage - 전체 페이지 스크린샷, 화면 캡처 및 PDF 저장"
+  },
+  "appShortName": {
+    "message": "SnapPage"
+  },
+  "appDesc": {
+    "message": "고정 헤더 반복 없이 웹페이지 전체를 깔끔하게 캡처하세요. 주석, 민감 정보 블러, 콘솔 오류 첨부 및 PNG/PDF 저장을 로컬에서 무료로."
+  },
+  "actionTitle": {
+    "message": "SnapPage - 전체 페이지 스크린샷"
+  },
+  "commandCaptureFullPage": {
+    "message": "전체 페이지 스크린샷 캡처"
+  }
+}

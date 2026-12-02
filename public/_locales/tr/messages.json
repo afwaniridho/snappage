@@ -1,0 +1,17 @@
+{
+  "appName": {
+    "message": "SnapPage - Tam Sayfa Ekran Görüntüsü, Düzenleyici & PDF"
+  },
+  "appShortName": {
+    "message": "SnapPage"
+  },
+  "appDesc": {
+    "message": "Sabit başlık tekrarı olmadan tam sayfa ekran görüntüsü alın. İşaretleyin, hassas verileri gizleyin, QA hatası ekleyin, PNG/PDF."
+  },
+  "actionTitle": {
+    "message": "SnapPage - Tam Sayfa Ekran Görüntüsü"
+  },
+  "commandCaptureFullPage": {
+    "message": "Tam sayfa ekran görüntüsü al"
+  }
+}

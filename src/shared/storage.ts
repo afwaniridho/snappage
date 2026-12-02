@@ -1,9 +1,18 @@
 import { ext } from './browser';
-import type { CaptureOptions, CaptureStatus, ThemePreference } from './types';
+import type { CaptureOptions, CaptureStatus, RatingPromptState, ThemePreference } from './types';
 
 const OPTIONS_KEY = 'snappage_options';
 const THEME_KEY = 'snappage_theme';
 const STATUS_KEY = 'snappage_status';
+const RATING_KEY = 'snappage_rating_prompt';
+
+export const RATING_MILESTONE = 5;
+
+export const DEFAULT_RATING_STATE: RatingPromptState = {
+  exportCount: 0,
+  dismissed: false,
+  rated: false,
+};
 
 export const DEFAULT_CAPTURE_OPTIONS: CaptureOptions = {
   includeDevContext: false,
@@ -76,4 +85,64 @@ export async function setCaptureStatus(status: CaptureStatus): Promise<void> {
   } catch {
     // Ignore transient storage errors
   }
+}
+
+export async function getRatingPromptState(): Promise<RatingPromptState> {
+  try {
+    const data = await ext.storage.local.get(RATING_KEY);
+    const saved = data[RATING_KEY] as Partial<RatingPromptState> | undefined;
+    return {
+      ...DEFAULT_RATING_STATE,
+      ...saved,
+      exportCount: typeof saved?.exportCount === 'number' ? saved.exportCount : 0,
+    };
+  } catch {
+    return { ...DEFAULT_RATING_STATE };
+  }
+}
+
+export async function incrementExportCount(): Promise<RatingPromptState> {
+  const current = await getRatingPromptState();
+  const next: RatingPromptState = {
+    ...current,
+    exportCount: current.exportCount + 1,
+  };
+  try {
+    await ext.storage.local.set({ [RATING_KEY]: next });
+  } catch {
+    // Ignore storage write errors
+  }
+  return next;
+}
+
+export async function dismissRatingPrompt(): Promise<RatingPromptState> {
+  const current = await getRatingPromptState();
+  const next: RatingPromptState = {
+    ...current,
+    dismissed: true,
+  };
+  try {
+    await ext.storage.local.set({ [RATING_KEY]: next });
+  } catch {
+    // Ignore storage write errors
+  }
+  return next;
+}
+
+export async function markRatingSubmitted(): Promise<RatingPromptState> {
+  const current = await getRatingPromptState();
+  const next: RatingPromptState = {
+    ...current,
+    rated: true,
+  };
+  try {
+    await ext.storage.local.set({ [RATING_KEY]: next });
+  } catch {
+    // Ignore storage write errors
+  }
+  return next;
+}
+
+export function shouldShowRatingPrompt(state: RatingPromptState): boolean {
+  return !state.dismissed && !state.rated && state.exportCount >= RATING_MILESTONE;
 }

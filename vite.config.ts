@@ -37,6 +37,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         editor: resolve(__dirname, 'src/editor/index.html'),
+        welcome: resolve(__dirname, 'src/welcome/index.html'),
         ...(isFirefox
           ? {}
           : {

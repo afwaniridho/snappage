@@ -1,0 +1,22 @@
+{
+  "appName": {
+    "message": "SnapPage - Full Page Screenshot, Screen Capture & PDF",
+    "description": "Extension name shown in the browser and web store"
+  },
+  "appShortName": {
+    "message": "SnapPage",
+    "description": "Short extension name (max 12 chars)"
+  },
+  "appDesc": {
+    "message": "Full-page screen capture without repeating sticky headers. Annotate, blur sensitive data, add QA console errors & save PNG/PDF.",
+    "description": "Short store summary (max 132 chars)"
+  },
+  "actionTitle": {
+    "message": "SnapPage - Full Page Screenshot",
+    "description": "Toolbar button tooltip"
+  },
+  "commandCaptureFullPage": {
+    "message": "Capture full page screenshot",
+    "description": "Keyboard shortcut description"
+  }
+}

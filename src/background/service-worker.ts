@@ -661,6 +661,14 @@ ext.runtime.onMessage.addListener(
   },
 );
 
+ext.runtime.onInstalled?.addListener((details) => {
+  if (details.reason !== 'install') return;
+  const url = ext.runtime.getURL('src/welcome/index.html');
+  void ext.tabs.create({ url }).catch(() => {
+    // Ignore if browser rejects tab creation during startup
+  });
+});
+
 ext.commands?.onCommand.addListener((command) => {
   if (command !== 'capture-full-page') return;
   (async () => {

@@ -1,0 +1,17 @@
+{
+  "appName": {
+    "message": "SnapPage - Capture d'écran Page Entière, Éditeur & PDF"
+  },
+  "appShortName": {
+    "message": "SnapPage"
+  },
+  "appDesc": {
+    "message": "Capturez des pages entières sans en-têtes fixes répétés. Annotez, floutez les données sensibles, joignez les erreurs & PNG/PDF."
+  },
+  "actionTitle": {
+    "message": "SnapPage - Capture de Page Entière"
+  },
+  "commandCaptureFullPage": {
+    "message": "Capturer la page entière"
+  }
+}

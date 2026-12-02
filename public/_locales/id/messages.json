@@ -1,0 +1,17 @@
+{
+  "appName": {
+    "message": "SnapPage - Screenshot Halaman Penuh, Tangkap Layar & PDF"
+  },
+  "appShortName": {
+    "message": "SnapPage"
+  },
+  "appDesc": {
+    "message": "Tangkap halaman web penuh tanpa header lengket berulang. Anotasi, blur data sensitif, lampirkan error QA & simpan PNG/PDF lokal."
+  },
+  "actionTitle": {
+    "message": "SnapPage - Screenshot Halaman Penuh"
+  },
+  "commandCaptureFullPage": {
+    "message": "Ambil screenshot halaman penuh"
+  }
+}

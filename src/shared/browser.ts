@@ -72,3 +72,17 @@ export async function setBadgeProgress(text: string): Promise<void> {
     // Ignore badge updates if action API is unavailable
   }
 }
+
+const CHROME_EXT_ID_PATTERN = /^[a-p]{32}$/;
+
+export function getStoreReviewUrl(runtimeId?: string, userAgent?: string): string {
+  const ua = userAgent ?? (typeof navigator !== 'undefined' ? navigator.userAgent : '');
+  if (ua.includes('Firefox')) {
+    return 'https://addons.mozilla.org/firefox/addon/snappage/reviews/';
+  }
+  const id = runtimeId ?? (typeof ext !== 'undefined' ? ext.runtime?.id : undefined);
+  if (id && CHROME_EXT_ID_PATTERN.test(id)) {
+    return `https://chromewebstore.google.com/detail/${id}/reviews`;
+  }
+  return 'https://github.com/afwaniridho/snappage';
+}

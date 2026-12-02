@@ -113,9 +113,12 @@ function renderIcon(size) {
       let b = bgVal;
       const a = Math.round(bgAlpha * 255);
 
-      // Subtle 1px inner border ring
+      // Subtle crisp rim highlight for contrast on dark browser toolbars
+      const borderWidth = Math.max(1.0, s * 0.025);
       const borderAlpha =
-        smoothstep(-1.6, -0.8, bgDist) * (1 - smoothstep(-0.7, 0.2, bgDist)) * 0.25;
+        smoothstep(-borderWidth - 0.8, -borderWidth * 0.5, bgDist) *
+        (1 - smoothstep(-0.6, 0.3, bgDist)) *
+        0.52;
 
       // Viewfinder corner brackets
       const outerBox = sdRoundedBox(px, py, cx, cy, frameHalf, frameHalf, s * 0.07);

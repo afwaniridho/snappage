@@ -1,0 +1,17 @@
+{
+  "appName": {
+    "message": "SnapPage - Webページ全体のスクリーンショット・編集・PDF保存"
+  },
+  "appShortName": {
+    "message": "SnapPage"
+  },
+  "appDesc": {
+    "message": "固定ヘッダーの重複なしでページ全体をスクリーンショット。注釈、ぼかし、コンソールエラー添付、PNG/PDF保存をすべてローカルで完結。"
+  },
+  "actionTitle": {
+    "message": "SnapPage - ページ全体スクリーンショット"
+  },
+  "commandCaptureFullPage": {
+    "message": "ページ全体をスクリーンショット"
+  }
+}
